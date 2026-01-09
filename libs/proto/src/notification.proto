@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package notification;
+
+service NotificationService {
+  rpc SendEmail(SendEmailRequest) returns (NotificationResponse);
+  rpc TriggerWebhook(TriggerWebhookRequest) returns (NotificationResponse);
+  rpc GetNotificationStatus(GetNotificationStatusRequest) returns (NotificationStatus);
+}
+
+message SendEmailRequest {
+  int64 tenant_id = 1;
+  string to = 2;
+  string subject = 3;
+  string template_name = 4;
+  string template_data = 5;
+  optional string cc = 6;
+  optional string bcc = 7;
+  repeated Attachment attachments = 8;
+}
+
+message TriggerWebhookRequest {
+  int64 tenant_id = 1;
+  string event_type = 2;
+  string resource_type = 3;
+  int64 resource_id = 4;
+  string payload = 5;
+}
+
+message GetNotificationStatusRequest {
+  int64 notification_id = 1;
+  int64 tenant_id = 2;
+}
+
+message NotificationResponse {
+  bool success = 1;
+  string message = 2;
+  string notification_id = 3;
+}
+
+message NotificationStatus {
+  string notification_id = 1;
+  string status = 2;
+  int32 attempt_count = 3;
+  string last_attempt_at = 4;
+  string error_message = 5;
+}
+
+message Attachment {
+  string filename = 1;
+  string content_type = 2;
+  bytes data = 3;
+}

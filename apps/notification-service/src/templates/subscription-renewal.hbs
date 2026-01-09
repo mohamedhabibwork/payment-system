@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Subscription Renewal</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: #28a745; color: white; padding: 20px; text-align: center; }
+    .content { background: #f9f9f9; padding: 30px; margin: 20px 0; }
+    .plan-box { background: white; padding: 20px; border-radius: 5px; margin: 20px 0; }
+    .footer { text-align: center; color: #666; font-size: 12px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Subscription Renewed</h1>
+    </div>
+    
+    <div class="content">
+      <p>Dear {{customer_name}},</p>
+      <p>Your subscription has been successfully renewed!</p>
+      
+      <div class="plan-box">
+        <h2>{{plan_name}}</h2>
+        <p><strong>Amount:</strong> {{currency_symbol}}{{amount}}</p>
+        <p><strong>Next Renewal:</strong> {{next_renewal_date}}</p>
+        <p><strong>Billing Period:</strong> {{billing_period}}</p>
+      </div>
+      
+      <p>Your subscription will automatically renew on {{next_renewal_date}} unless cancelled.</p>
+      <p>Thank you for continuing with us!</p>
+    </div>
+    
+    <div class="footer">
+      <p>&copy; 2026 Payment SaaS Platform. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Trial Expiration Notice</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: #ffc107; color: #333; padding: 20px; text-align: center; }
+    .content { background: #f9f9f9; padding: 30px; margin: 20px 0; }
+    .button { display: inline-block; background: #007bff; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+    .footer { text-align: center; color: #666; font-size: 12px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Trial Expiring Soon</h1>
+    </div>
+    
+    <div class="content">
+      <p>Dear {{customer_name}},</p>
+      <p>Your trial period for {{plan_name}} will expire on <strong>{{expiration_date}}</strong>.</p>
+      
+      <p>To continue enjoying our services, please upgrade to a paid plan.</p>
+      
+      <center>
+        <a href="{{upgrade_url}}" class="button">Upgrade Now</a>
+      </center>
+      
+      <p>If you have any questions, please don't hesitate to contact us.</p>
+    </div>
+    
+    <div class="footer">
+      <p>&copy; 2026 Payment SaaS Platform. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Invoice {{invoice_number}}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      color: #333;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid #007bff;
+    }
+    .company-info h1 {
+      color: #007bff;
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    .company-info p {
+      font-size: 12px;
+      color: #666;
+    }
+    .invoice-info {
+      text-align: right;
+    }
+    .invoice-info h2 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .invoice-info p {
+      font-size: 12px;
+      margin: 3px 0;
+    }
+    .invoice-details {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .bill-to, .ship-to {
+      width: 48%;
+    }
+    .bill-to h3, .ship-to h3 {
+      font-size: 14px;
+      color: #007bff;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .bill-to p, .ship-to p {
+      font-size: 12px;
+      margin: 3px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+    thead {
+      background-color: #007bff;
+      color: white;
+    }
+    thead th {
+      padding: 12px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    tbody tr {
+      border-bottom: 1px solid #eee;
+    }
+    tbody td {
+      padding: 12px;
+      font-size: 12px;
+    }
+    tbody tr:hover {
+      background-color: #f9f9f9;
+    }
+    .text-right {
+      text-align: right;
+    }
+    .totals {
+      margin-left: auto;
+      width: 300px;
+    }
+    .totals table {
+      margin-bottom: 10px;
+    }
+    .totals tr td {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .totals tr:last-child {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .footer {
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 2px solid #eee;
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+    }
+    .notes {
+      margin-top: 30px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-left: 4px solid #007bff;
+    }
+    .notes h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #007bff;
+    }
+    .notes p {
+      font-size: 12px;
+      color: #666;
+    }
+    .status {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .status.paid {
+      background-color: #28a745;
+      color: white;
+    }
+    .status.pending {
+      background-color: #ffc107;
+      color: #333;
+    }
+    .status.overdue {
+      background-color: #dc3545;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="company-info">
+        <h1>{{company_name}}</h1>
+        <p>{{company_address}}</p>
+        <p>{{company_city}}, {{company_country}}</p>
+        <p>Tax ID: {{company_tax_id}}</p>
+        <p>Email: {{company_email}}</p>
+        <p>Phone: {{company_phone}}</p>
+      </div>
+      <div class="invoice-info">
+        <h2>INVOICE</h2>
+        <p><strong>Invoice #:</strong> {{invoice_number}}</p>
+        <p><strong>Date:</strong> {{invoice_date}}</p>
+        <p><strong>Due Date:</strong> {{due_date}}</p>
+        <p><span class="status {{status_class}}">{{status}}</span></p>
+      </div>
+    </div>
+
+    <!-- Bill To / Ship To -->
+    <div class="invoice-details">
+      <div class="bill-to">
+        <h3>Bill To:</h3>
+        <p><strong>{{customer_name}}</strong></p>
+        <p>{{customer_email}}</p>
+        <p>{{customer_phone}}</p>
+        <p>{{customer_address}}</p>
+        <p>{{customer_city}}, {{customer_country}}</p>
+        {{#if customer_tax_id}}
+        <p>Tax ID: {{customer_tax_id}}</p>
+        {{/if}}
+      </div>
+      <div class="ship-to">
+        <h3>Payment Details:</h3>
+        <p><strong>Currency:</strong> {{currency_code}}</p>
+        <p><strong>Payment Method:</strong> {{payment_method}}</p>
+        {{#if subscription_name}}
+        <p><strong>Subscription:</strong> {{subscription_name}}</p>
+        <p><strong>Period:</strong> {{billing_period}}</p>
+        {{/if}}
+      </div>
+    </div>
+
+    <!-- Line Items -->
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th class="text-right">Quantity</th>
+          <th class="text-right">Unit Price</th>
+          <th class="text-right">Tax</th>
+          <th class="text-right">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each line_items}}
+        <tr>
+          <td>
+            <strong>{{this.description}}</strong>
+            {{#if this.details}}
+            <br><small style="color: #666;">{{this.details}}</small>
+            {{/if}}
+          </td>
+          <td class="text-right">{{this.quantity}}</td>
+          <td class="text-right">{{this.unit_price}}</td>
+          <td class="text-right">{{this.tax_amount}}</td>
+          <td class="text-right"><strong>{{this.total}}</strong></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals">
+      <table>
+        <tr>
+          <td>Subtotal:</td>
+          <td class="text-right">{{currency_symbol}}{{subtotal}}</td>
+        </tr>
+        {{#if discount_amount}}
+        <tr>
+          <td>Discount ({{discount_percentage}}%):</td>
+          <td class="text-right">-{{currency_symbol}}{{discount_amount}}</td>
+        </tr>
+        {{/if}}
+        <tr>
+          <td>Tax ({{tax_percentage}}%):</td>
+          <td class="text-right">{{currency_symbol}}{{tax_amount}}</td>
+        </tr>
+        <tr>
+          <td>Total:</td>
+          <td class="text-right">{{currency_symbol}}{{total_amount}}</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Notes -->
+    {{#if notes}}
+    <div class="notes">
+      <h4>Notes</h4>
+      <p>{{notes}}</p>
+    </div>
+    {{/if}}
+
+    <!-- Payment Terms -->
+    {{#if payment_terms}}
+    <div class="notes">
+      <h4>Payment Terms</h4>
+      <p>{{payment_terms}}</p>
+    </div>
+    {{/if}}
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Thank you for your business!</p>
+      <p>This is a computer-generated invoice and does not require a signature.</p>
+      <p>Generated on {{generated_at}}</p>
+    </div>
+  </div>
+</body>
+</html>

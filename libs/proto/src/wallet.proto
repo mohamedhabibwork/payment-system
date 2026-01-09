@@ -1,0 +1,167 @@
+syntax = "proto3";
+
+package wallet;
+
+service WalletService {
+  rpc CreateWallet(CreateWalletRequest) returns (Wallet);
+  rpc GetWallet(GetWalletRequest) returns (Wallet);
+  rpc ListWallets(ListWalletsRequest) returns (WalletList);
+  rpc GetBalance(GetBalanceRequest) returns (Balance);
+  rpc Deposit(DepositRequest) returns (WalletTransaction);
+  rpc Withdraw(WithdrawRequest) returns (WalletTransaction);
+  rpc Transfer(TransferRequest) returns (TransferResponse);
+  rpc ProcessPaymentFromWallet(PaymentFromWalletRequest) returns (WalletTransaction);
+  rpc GetTransaction(GetTransactionRequest) returns (WalletTransaction);
+  rpc ListTransactions(ListTransactionsRequest) returns (WalletTransactionList);
+}
+
+message CreateWalletRequest {
+  int64 tenant_id = 1;
+  int64 customer_id = 2;
+  int64 currency_id = 3;
+  int64 wallet_type_id = 4;
+  string wallet_address = 5;
+  bool is_default = 6;
+  string metadata = 7;
+  string created_by = 8;
+}
+
+message GetWalletRequest {
+  int64 tenant_id = 1;
+  oneof identifier {
+    int64 id = 2;
+    string uuid = 3;
+    string wallet_address = 4;
+  }
+}
+
+message ListWalletsRequest {
+  int64 tenant_id = 1;
+  optional int64 customer_id = 2;
+  optional int64 currency_id = 3;
+  bool active_only = 4;
+}
+
+message GetBalanceRequest {
+  int64 wallet_id = 1;
+  int64 tenant_id = 2;
+}
+
+message DepositRequest {
+  int64 wallet_id = 1;
+  int64 tenant_id = 2;
+  string amount = 3;
+  optional int64 related_transaction_id = 4;
+  string description = 5;
+  string metadata = 6;
+  string created_by = 7;
+}
+
+message WithdrawRequest {
+  int64 wallet_id = 1;
+  int64 tenant_id = 2;
+  string amount = 3;
+  string fee = 4;
+  string description = 5;
+  string metadata = 6;
+  string created_by = 7;
+}
+
+message TransferRequest {
+  int64 from_wallet_id = 1;
+  int64 to_wallet_id = 2;
+  int64 tenant_id = 3;
+  string amount = 4;
+  string description = 5;
+  string created_by = 6;
+}
+
+message PaymentFromWalletRequest {
+  int64 wallet_id = 1;
+  int64 tenant_id = 2;
+  string amount = 3;
+  optional int64 subscription_id = 4;
+  optional int64 invoice_id = 5;
+  string description = 6;
+  string created_by = 7;
+}
+
+message GetTransactionRequest {
+  int64 tenant_id = 1;
+  oneof identifier {
+    int64 id = 2;
+    string uuid = 3;
+    string reference_id = 4;
+  }
+}
+
+message ListTransactionsRequest {
+  int64 tenant_id = 1;
+  optional int64 wallet_id = 2;
+  optional int64 transaction_type_id = 3;
+  int32 page = 4;
+  int32 limit = 5;
+}
+
+message Wallet {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  int64 customer_id = 4;
+  int64 currency_id = 5;
+  int64 wallet_type_id = 6;
+  string wallet_address = 7;
+  string balance = 8;
+  string reserved_balance = 9;
+  string available_balance = 10;
+  bool is_default = 11;
+  bool active = 12;
+  string metadata = 13;
+  string created_at = 14;
+  string updated_at = 15;
+}
+
+message WalletList {
+  repeated Wallet wallets = 1;
+  int32 total = 2;
+}
+
+message Balance {
+  string balance = 1;
+  string reserved_balance = 2;
+  string available_balance = 3;
+}
+
+message WalletTransaction {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  int64 wallet_id = 4;
+  int64 transaction_type_id = 5;
+  int64 status_id = 6;
+  int64 related_subscription_id = 7;
+  int64 related_invoice_id = 8;
+  int64 related_transaction_id = 9;
+  string reference_id = 10;
+  string amount = 11;
+  string fee = 12;
+  string net_amount = 13;
+  string balance_before = 14;
+  string balance_after = 15;
+  string description = 16;
+  string metadata = 17;
+  string processed_at = 18;
+  string created_at = 19;
+}
+
+message WalletTransactionList {
+  repeated WalletTransaction transactions = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message TransferResponse {
+  WalletTransaction from_transaction = 1;
+  WalletTransaction to_transaction = 2;
+}

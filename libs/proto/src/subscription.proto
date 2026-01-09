@@ -1,0 +1,160 @@
+syntax = "proto3";
+
+package subscription;
+
+service SubscriptionService {
+  rpc CreatePlan(CreatePlanRequest) returns (Plan);
+  rpc GetPlan(GetPlanRequest) returns (Plan);
+  rpc ListPlans(ListPlansRequest) returns (PlanList);
+  rpc UpdatePlan(UpdatePlanRequest) returns (Plan);
+  rpc CreateSubscription(CreateSubscriptionRequest) returns (Subscription);
+  rpc GetSubscription(GetSubscriptionRequest) returns (Subscription);
+  rpc ListSubscriptions(ListSubscriptionsRequest) returns (SubscriptionList);
+  rpc UpgradeSubscription(UpgradeSubscriptionRequest) returns (Subscription);
+  rpc CancelSubscription(CancelSubscriptionRequest) returns (Subscription);
+  rpc RenewSubscription(RenewSubscriptionRequest) returns (Subscription);
+}
+
+message CreatePlanRequest {
+  int64 tenant_id = 1;
+  int64 environment_id = 2;
+  string name = 3;
+  string slug = 4;
+  string description = 5;
+  int32 trial_days = 6;
+  bool require_payment_method = 7;
+  string metadata = 8;
+  string created_by = 9;
+}
+
+message GetPlanRequest {
+  int64 tenant_id = 1;
+  int64 environment_id = 2;
+  oneof identifier {
+    int64 id = 3;
+    string uuid = 4;
+    string slug = 5;
+  }
+}
+
+message ListPlansRequest {
+  int64 tenant_id = 1;
+  int64 environment_id = 2;
+  int32 page = 3;
+  int32 limit = 4;
+  bool active_only = 5;
+}
+
+message UpdatePlanRequest {
+  int64 id = 1;
+  int64 tenant_id = 2;
+  optional string name = 3;
+  optional string description = 4;
+  optional bool active = 5;
+  optional int32 trial_days = 6;
+  optional string metadata = 7;
+  string updated_by = 8;
+}
+
+message CreateSubscriptionRequest {
+  int64 tenant_id = 1;
+  int64 environment_id = 2;
+  int64 customer_id = 3;
+  int64 plan_id = 4;
+  int64 billing_period_id = 5;
+  int64 currency_id = 6;
+  string amount = 7;
+  string created_by = 8;
+}
+
+message GetSubscriptionRequest {
+  int64 tenant_id = 1;
+  oneof identifier {
+    int64 id = 2;
+    string uuid = 3;
+  }
+}
+
+message ListSubscriptionsRequest {
+  int64 tenant_id = 1;
+  int64 environment_id = 2;
+  optional int64 customer_id = 3;
+  optional int64 status_id = 4;
+  int32 page = 5;
+  int32 limit = 6;
+}
+
+message UpgradeSubscriptionRequest {
+  int64 id = 1;
+  int64 tenant_id = 2;
+  int64 new_plan_id = 3;
+  bool immediate = 4;
+  string updated_by = 5;
+}
+
+message CancelSubscriptionRequest {
+  int64 id = 1;
+  int64 tenant_id = 2;
+  bool immediate = 3;
+  string reason = 4;
+  string updated_by = 5;
+}
+
+message RenewSubscriptionRequest {
+  int64 id = 1;
+  int64 tenant_id = 2;
+  string updated_by = 3;
+}
+
+message Plan {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  int64 environment_id = 4;
+  string name = 5;
+  string slug = 6;
+  string description = 7;
+  bool active = 8;
+  int32 trial_days = 9;
+  bool require_payment_method = 10;
+  string metadata = 11;
+  int32 version = 12;
+  string created_at = 13;
+  string updated_at = 14;
+}
+
+message PlanList {
+  repeated Plan plans = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message Subscription {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  int64 environment_id = 4;
+  int64 customer_id = 5;
+  int64 plan_id = 6;
+  int64 status_id = 7;
+  int64 billing_period_id = 8;
+  int64 currency_id = 9;
+  string amount = 10;
+  string trial_ends_at = 11;
+  string current_period_start = 12;
+  string current_period_end = 13;
+  string cancelled_at = 14;
+  string ended_at = 15;
+  bool auto_renew = 16;
+  string metadata = 17;
+  string created_at = 18;
+  string updated_at = 19;
+}
+
+message SubscriptionList {
+  repeated Subscription subscriptions = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}

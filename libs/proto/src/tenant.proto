@@ -1,0 +1,143 @@
+syntax = "proto3";
+
+package tenant;
+
+service TenantService {
+  rpc CreateTenant(CreateTenantRequest) returns (Tenant);
+  rpc GetTenant(GetTenantRequest) returns (Tenant);
+  rpc ListTenants(ListTenantsRequest) returns (TenantList);
+  rpc UpdateTenant(UpdateTenantRequest) returns (Tenant);
+  rpc DeleteTenant(DeleteTenantRequest) returns (DeleteResponse);
+  rpc AddUserToTenant(AddUserRequest) returns (TenantUser);
+  rpc ValidateUserAccess(ValidateAccessRequest) returns (AccessResponse);
+  rpc CreateEnvironment(CreateEnvironmentRequest) returns (Environment);
+  rpc GetEnvironment(GetEnvironmentRequest) returns (Environment);
+  rpc ListEnvironments(ListEnvironmentsRequest) returns (EnvironmentList);
+}
+
+message CreateTenantRequest {
+  string name = 1;
+  string subdomain = 2;
+  string email = 3;
+  string logo_url = 4;
+  string settings = 5;
+  string admin_keycloak_user_id = 6;
+  string created_by = 7;
+}
+
+message GetTenantRequest {
+  oneof identifier {
+    int64 id = 1;
+    string uuid = 2;
+    string subdomain = 3;
+  }
+}
+
+message ListTenantsRequest {
+  int32 page = 1;
+  int32 limit = 2;
+  bool active_only = 3;
+}
+
+message UpdateTenantRequest {
+  int64 id = 1;
+  optional string name = 2;
+  optional string email = 3;
+  optional string logo_url = 4;
+  optional string settings = 5;
+  optional bool active = 6;
+  string updated_by = 7;
+}
+
+message DeleteTenantRequest {
+  int64 id = 1;
+  string deleted_by = 2;
+}
+
+message AddUserRequest {
+  int64 tenant_id = 1;
+  string keycloak_user_id = 2;
+  string user_type = 3;
+  string user_metadata = 4;
+  string created_by = 5;
+}
+
+message ValidateAccessRequest {
+  int64 tenant_id = 1;
+  int64 environment_id = 2;
+  string keycloak_user_id = 3;
+}
+
+message AccessResponse {
+  bool has_access = 1;
+  string user_type = 2;
+  repeated string roles = 3;
+}
+
+message CreateEnvironmentRequest {
+  string name = 1;
+  string key = 2;
+  string description = 3;
+  string created_by = 4;
+}
+
+message GetEnvironmentRequest {
+  oneof identifier {
+    int64 id = 1;
+    string key = 2;
+  }
+}
+
+message ListEnvironmentsRequest {
+  bool active_only = 1;
+}
+
+message Tenant {
+  int64 id = 1;
+  string uuid = 2;
+  string name = 3;
+  string subdomain = 4;
+  string email = 5;
+  string logo_url = 6;
+  string settings = 7;
+  bool active = 8;
+  string admin_keycloak_user_id = 9;
+  string created_at = 10;
+  string updated_at = 11;
+}
+
+message TenantList {
+  repeated Tenant tenants = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message TenantUser {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  string keycloak_user_id = 4;
+  string user_type = 5;
+  string user_metadata = 6;
+  bool active = 7;
+  string created_at = 8;
+}
+
+message Environment {
+  int64 id = 1;
+  string uuid = 2;
+  string name = 3;
+  string key = 4;
+  string description = 5;
+  string created_at = 6;
+}
+
+message EnvironmentList {
+  repeated Environment environments = 1;
+}
+
+message DeleteResponse {
+  bool success = 1;
+  string message = 2;
+}

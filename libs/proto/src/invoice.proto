@@ -1,0 +1,147 @@
+syntax = "proto3";
+
+package invoice;
+
+service InvoiceService {
+  rpc GenerateInvoice(GenerateInvoiceRequest) returns (Invoice);
+  rpc GetInvoice(GetInvoiceRequest) returns (Invoice);
+  rpc ListInvoices(ListInvoicesRequest) returns (InvoiceList);
+  rpc GetInvoicePDF(GetInvoicePDFRequest) returns (PDFResponse);
+  rpc CreateInvoiceTemplate(CreateTemplateRequest) returns (InvoiceTemplate);
+  rpc GetInvoiceTemplate(GetTemplateRequest) returns (InvoiceTemplate);
+  rpc ListInvoiceTemplates(ListTemplatesRequest) returns (InvoiceTemplateList);
+}
+
+message GenerateInvoiceRequest {
+  int64 tenant_id = 1;
+  int64 customer_id = 2;
+  int64 subscription_id = 3;
+  int64 invoice_template_id = 4;
+  int64 currency_id = 5;
+  int64 tax_configuration_id = 6;
+  string subtotal = 7;
+  string tax_amount = 8;
+  string total = 9;
+  bool tax_inclusive = 10;
+  string due_date = 11;
+  repeated InvoiceLineItemRequest line_items = 12;
+  string metadata = 13;
+  string created_by = 14;
+}
+
+message InvoiceLineItemRequest {
+  string description = 1;
+  int32 quantity = 2;
+  string unit_price = 3;
+  string amount = 4;
+  string metadata = 5;
+}
+
+message GetInvoiceRequest {
+  int64 tenant_id = 1;
+  oneof identifier {
+    int64 id = 2;
+    string uuid = 3;
+    string invoice_number = 4;
+  }
+}
+
+message ListInvoicesRequest {
+  int64 tenant_id = 1;
+  optional int64 customer_id = 2;
+  optional int64 status_id = 3;
+  int32 page = 4;
+  int32 limit = 5;
+}
+
+message GetInvoicePDFRequest {
+  int64 invoice_id = 1;
+  int64 tenant_id = 2;
+}
+
+message CreateTemplateRequest {
+  int64 tenant_id = 1;
+  string name = 2;
+  string html_template = 3;
+  string css_styles = 4;
+  bool is_default = 5;
+  string created_by = 6;
+}
+
+message GetTemplateRequest {
+  int64 tenant_id = 1;
+  oneof identifier {
+    int64 id = 2;
+    string uuid = 3;
+  }
+}
+
+message ListTemplatesRequest {
+  int64 tenant_id = 1;
+  bool active_only = 2;
+}
+
+message Invoice {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  int64 customer_id = 4;
+  int64 subscription_id = 5;
+  int64 invoice_template_id = 6;
+  int64 status_id = 7;
+  int64 currency_id = 8;
+  int64 tax_configuration_id = 9;
+  string invoice_number = 10;
+  string subtotal = 11;
+  string tax_amount = 12;
+  string total = 13;
+  bool tax_inclusive = 14;
+  string due_date = 15;
+  string paid_at = 16;
+  string pdf_url = 17;
+  string metadata = 18;
+  repeated InvoiceLineItem line_items = 19;
+  string created_at = 20;
+  string updated_at = 21;
+}
+
+message InvoiceLineItem {
+  int64 id = 1;
+  string uuid = 2;
+  int64 invoice_id = 3;
+  string description = 4;
+  int32 quantity = 5;
+  string unit_price = 6;
+  string amount = 7;
+  string metadata = 8;
+}
+
+message InvoiceList {
+  repeated Invoice invoices = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message PDFResponse {
+  string pdf_url = 1;
+  bytes pdf_data = 2;
+}
+
+message InvoiceTemplate {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  string name = 4;
+  string html_template = 5;
+  string css_styles = 6;
+  bool active = 7;
+  bool is_default = 8;
+  string created_at = 9;
+  string updated_at = 10;
+}
+
+message InvoiceTemplateList {
+  repeated InvoiceTemplate templates = 1;
+  int32 total = 2;
+}

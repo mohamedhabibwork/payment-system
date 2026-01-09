@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package customer;
+
+service CustomerService {
+  rpc CreateCustomer(CreateCustomerRequest) returns (Customer);
+  rpc GetCustomer(GetCustomerRequest) returns (Customer);
+  rpc UpdateCustomer(UpdateCustomerRequest) returns (Customer);
+  rpc ListCustomers(ListCustomersRequest) returns (CustomerList);
+  rpc DeleteCustomer(DeleteCustomerRequest) returns (DeleteResponse);
+}
+
+message CreateCustomerRequest {
+  int64 tenant_id = 1;
+  string external_id = 2;
+  string email = 3;
+  string first_name = 4;
+  string last_name = 5;
+  string company_name = 6;
+  string phone = 7;
+  string address_line1 = 8;
+  string address_line2 = 9;
+  string city = 10;
+  string state = 11;
+  string postal_code = 12;
+  int64 country_id = 13;
+  string tax_id = 14;
+  bool tax_exempt = 15;
+  string metadata = 16;
+  string created_by = 17;
+}
+
+message GetCustomerRequest {
+  int64 tenant_id = 1;
+  oneof identifier {
+    int64 id = 2;
+    string uuid = 3;
+    string external_id = 4;
+    string email = 5;
+  }
+}
+
+message UpdateCustomerRequest {
+  int64 id = 1;
+  int64 tenant_id = 2;
+  optional string email = 3;
+  optional string first_name = 4;
+  optional string last_name = 5;
+  optional string company_name = 6;
+  optional string phone = 7;
+  optional string address_line1 = 8;
+  optional string address_line2 = 9;
+  optional string city = 10;
+  optional string state = 11;
+  optional string postal_code = 12;
+  optional int64 country_id = 13;
+  optional string tax_id = 14;
+  optional bool tax_exempt = 15;
+  optional string metadata = 16;
+  string updated_by = 17;
+}
+
+message ListCustomersRequest {
+  int64 tenant_id = 1;
+  int32 page = 2;
+  int32 limit = 3;
+  optional string search = 4;
+}
+
+message DeleteCustomerRequest {
+  int64 id = 1;
+  int64 tenant_id = 2;
+  string deleted_by = 3;
+}
+
+message Customer {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  string external_id = 4;
+  string email = 5;
+  string first_name = 6;
+  string last_name = 7;
+  string company_name = 8;
+  string phone = 9;
+  string address_line1 = 10;
+  string address_line2 = 11;
+  string city = 12;
+  string state = 13;
+  string postal_code = 14;
+  int64 country_id = 15;
+  string tax_id = 16;
+  bool tax_exempt = 17;
+  string metadata = 18;
+  string created_at = 19;
+  string updated_at = 20;
+}
+
+message CustomerList {
+  repeated Customer customers = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message DeleteResponse {
+  bool success = 1;
+  string message = 2;
+}

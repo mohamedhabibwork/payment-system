@@ -1,0 +1,140 @@
+syntax = "proto3";
+
+package payment;
+
+service PaymentService {
+  rpc ProcessPayment(ProcessPaymentRequest) returns (Transaction);
+  rpc RefundPayment(RefundPaymentRequest) returns (Transaction);
+  rpc GetTransaction(GetTransactionRequest) returns (Transaction);
+  rpc ListTransactions(ListTransactionsRequest) returns (TransactionList);
+  rpc StorePaymentMethod(StorePaymentMethodRequest) returns (PaymentMethod);
+  rpc GetPaymentMethod(GetPaymentMethodRequest) returns (PaymentMethod);
+  rpc ListPaymentMethods(ListPaymentMethodsRequest) returns (PaymentMethodList);
+  rpc HandleWebhook(HandleWebhookRequest) returns (WebhookResponse);
+}
+
+message ProcessPaymentRequest {
+  int64 tenant_id = 1;
+  int64 customer_id = 2;
+  int64 payment_method_id = 3;
+  int64 payment_gateway_id = 4;
+  string amount = 5;
+  int64 currency_id = 6;
+  optional int64 subscription_id = 7;
+  optional int64 invoice_id = 8;
+  string description = 9;
+  string metadata = 10;
+  string created_by = 11;
+}
+
+message RefundPaymentRequest {
+  int64 transaction_id = 1;
+  int64 tenant_id = 2;
+  string amount = 3;
+  string reason = 4;
+  string created_by = 5;
+}
+
+message GetTransactionRequest {
+  int64 tenant_id = 1;
+  oneof identifier {
+    int64 id = 2;
+    string uuid = 3;
+    string gateway_transaction_id = 4;
+  }
+}
+
+message ListTransactionsRequest {
+  int64 tenant_id = 1;
+  optional int64 customer_id = 2;
+  optional int64 status_id = 3;
+  int32 page = 4;
+  int32 limit = 5;
+}
+
+message StorePaymentMethodRequest {
+  int64 customer_id = 1;
+  int64 payment_method_type_id = 2;
+  int64 payment_gateway_id = 3;
+  string gateway_token = 4;
+  string last_four = 5;
+  string brand = 6;
+  int32 exp_month = 7;
+  int32 exp_year = 8;
+  bool is_default = 9;
+  string created_by = 10;
+}
+
+message GetPaymentMethodRequest {
+  int64 customer_id = 1;
+  oneof identifier {
+    int64 id = 2;
+    string uuid = 3;
+  }
+}
+
+message ListPaymentMethodsRequest {
+  int64 customer_id = 1;
+  bool active_only = 2;
+}
+
+message HandleWebhookRequest {
+  int64 tenant_id = 1;
+  int64 gateway_type_id = 2;
+  string payload = 3;
+  string signature = 4;
+}
+
+message Transaction {
+  int64 id = 1;
+  string uuid = 2;
+  int64 tenant_id = 3;
+  int64 customer_id = 4;
+  int64 subscription_id = 5;
+  int64 invoice_id = 6;
+  int64 payment_method_id = 7;
+  int64 payment_gateway_id = 8;
+  int64 status_id = 9;
+  int64 currency_id = 10;
+  string gateway_transaction_id = 11;
+  string amount = 12;
+  string fee = 13;
+  string net_amount = 14;
+  string description = 15;
+  string metadata = 16;
+  string processed_at = 17;
+  string created_at = 18;
+}
+
+message TransactionList {
+  repeated Transaction transactions = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message PaymentMethod {
+  int64 id = 1;
+  string uuid = 2;
+  int64 customer_id = 3;
+  int64 payment_method_type_id = 4;
+  int64 payment_gateway_id = 5;
+  string gateway_token = 6;
+  string last_four = 7;
+  string brand = 8;
+  int32 exp_month = 9;
+  int32 exp_year = 10;
+  bool is_default = 11;
+  bool active = 12;
+  string created_at = 13;
+}
+
+message PaymentMethodList {
+  repeated PaymentMethod payment_methods = 1;
+  int32 total = 2;
+}
+
+message WebhookResponse {
+  bool success = 1;
+  string message = 2;
+}

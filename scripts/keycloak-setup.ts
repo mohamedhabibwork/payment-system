@@ -128,8 +128,8 @@ async function createTestUsers() {
   
   const users = [
     {
-      username: 'admin@test.com',
-      email: 'admin@test.com',
+      username: 'admin@habib.cloud',
+      email: 'admin@habib.cloud',
       firstName: 'Admin',
       lastName: 'User',
       password: 'Admin123!',
@@ -137,8 +137,8 @@ async function createTestUsers() {
       userType: 'admin',
     },
     {
-      username: 'manager@test.com',
-      email: 'manager@test.com',
+      username: 'manager@habib.cloud',
+      email: 'manager@habib.cloud',
       firstName: 'Manager',
       lastName: 'User',
       password: 'Manager123!',
@@ -146,8 +146,8 @@ async function createTestUsers() {
       userType: 'manager',
     },
     {
-      username: 'viewer@test.com',
-      email: 'viewer@test.com',
+      username: 'viewer@habib.cloud',
+      email: 'viewer@habib.cloud',
       firstName: 'Viewer',
       lastName: 'User',
       password: 'Viewer123!',
@@ -155,8 +155,8 @@ async function createTestUsers() {
       userType: 'viewer',
     },
     {
-      username: 'billing@test.com',
-      email: 'billing@test.com',
+      username: 'billing@habib.cloud',
+      email: 'billing@habib.cloud',
       firstName: 'Billing',
       lastName: 'User',
       password: 'Billing123!',
@@ -247,10 +247,10 @@ async function main() {
     console.log('Keycloak setup completed successfully!');
     console.log('===========================================');
     console.log('\nTest Users Created:');
-    console.log('1. admin@test.com / Admin123! (Admin)');
-    console.log('2. manager@test.com / Manager123! (Manager)');
-    console.log('3. viewer@test.com / Viewer123! (Viewer)');
-    console.log('4. billing@test.com / Billing123! (Billing)');
+    console.log('1. admin@habib.cloud / Admin123! (Admin)');
+    console.log('2. manager@habib.cloud / Manager123! (Manager)');
+    console.log('3. viewer@habib.cloud / Viewer123! (Viewer)');
+    console.log('4. billing@habib.cloud / Billing123! (Billing)');
     console.log('\nKeycloak URL:', process.env.KEYCLOAK_URL);
     console.log('Realm:', REALM_NAME);
     console.log('Client ID:', CLIENT_ID);

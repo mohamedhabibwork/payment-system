@@ -135,10 +135,10 @@ This creates:
 - Test users with passwords
 
 Test users:
-- admin@test.com / Admin123!
-- manager@test.com / Manager123!
-- viewer@test.com / Viewer123!
-- billing@test.com / Billing123!
+- admin@habib.cloud / Admin123!
+- manager@habib.cloud / Manager123!
+- viewer@habib.cloud / Viewer123!
+- billing@habib.cloud / Billing123!
 
 ### 8. Start Services
 
